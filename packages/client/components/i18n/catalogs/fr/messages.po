@@ -3706,3 +3706,35 @@ msgstr "Le classement de votre rôle est trop bas pour effectuer cette action."
 #: components/i18n/errors.tsx
 msgid "Your user has already been created? Try logging in again or refreshing the app."
 msgstr "Votre compte utilisateur a déjà été créé ? Essayez de vous reconnecter ou d'actualiser l'application."
+
+#: components/app/morse/MorseReplay.tsx
+msgid "Character speed"
+msgstr "Vitesse des caractères"
+
+#: components/app/morse/MorseReplay.tsx
+msgid "Effective speed (Farnsworth)"
+msgstr "Vitesse effective (Farnsworth)"
+
+#: components/app/morse/MorseReplay.tsx
+msgid "Pitch"
+msgstr "Tonalité"
+
+#: components/app/morse/MorseReplay.tsx
+msgid "{value} WPM"
+msgstr "{value} WPM"
+
+#: components/app/interface/settings/UserSettings.tsx
+msgid "Morse"
+msgstr "Morse"
+
+#: components/app/interface/settings/user/morse/MorseSettings.tsx
+msgid "Morse replay"
+msgstr "Rejeu en morse"
+
+#: components/app/interface/settings/user/morse/MorseSettings.tsx
+msgid "In channels whose name contains “morse”, hover a message and press the replay button to hear it in morse with these settings. They can also be changed while a message is playing."
+msgstr "Dans les canaux dont le nom contient « morse », survolez un message et appuyez sur le bouton de rejeu pour l'entendre en morse avec ces réglages. Ils peuvent aussi être changés pendant la lecture."
+
+#: components/app/interface/settings/user/morse/MorseSettings.tsx
+msgid "Play a sample"
+msgstr "Écouter un exemple"
