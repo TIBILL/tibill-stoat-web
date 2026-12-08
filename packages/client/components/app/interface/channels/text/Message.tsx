@@ -47,6 +47,7 @@ import {
 } from "../../../menus/UserContextMenu";
 
 import { createIsTimedOut } from "@revolt/common/lib/createIsTimedOut";
+import { morsePlayer, MorseReplay } from "../../../morse";
 import { EditMessage } from "./EditMessage";
 
 /**
@@ -379,6 +380,13 @@ export function Message(props: Props) {
         <Switch>
           <Match when={props.editing}>
             <EditMessage message={props.message} />
+          </Match>
+          <Match
+            when={
+              props.message.content && morsePlayer.openId() === props.message.id
+            }
+          >
+            <MorseReplay id={props.message.id} text={props.message.content!} />
           </Match>
           <Match when={props.message.content && !isOnlyGIF()}>
             <BreakText>

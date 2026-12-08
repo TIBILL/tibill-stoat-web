@@ -25,6 +25,7 @@ import { Keybinds } from "./stores/Keybinds";
 import { Layout } from "./stores/Layout";
 import { LinkSafety } from "./stores/LinkSafety";
 import { Locale } from "./stores/Locale";
+import { Morse } from "./stores/Morse";
 import { NotificationOptions } from "./stores/NotificationOptions";
 import { Ordering } from "./stores/Ordering";
 import { ReleaseNotes } from "./stores/ReleaseNotes";
@@ -82,6 +83,7 @@ export class State {
   layout = new Layout(this);
   linkSafety = new LinkSafety(this);
   locale = new Locale(this);
+  morse = new Morse(this);
   notifications = new NotificationOptions(this);
   ordering = new Ordering(this);
   "release-notes" = new ReleaseNotes(this);

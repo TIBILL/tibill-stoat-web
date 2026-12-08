@@ -9,6 +9,7 @@ import { TypeKeybinds } from "./Keybinds";
 import { TypeLayout } from "./Layout";
 import { TypeLinkSafety } from "./LinkSafety";
 import { TypeLocale } from "./Locale";
+import { TypeMorse } from "./Morse";
 import { TypeNotificationOptions } from "./NotificationOptions";
 import { TypeOrdering } from "./Ordering";
 import { TypeReleaseNotes } from "./ReleaseNotes";
@@ -26,6 +27,7 @@ export type Store = {
   layout: TypeLayout;
   linkSafety: TypeLinkSafety;
   locale: TypeLocale;
+  morse: TypeMorse;
   notifications: TypeNotificationOptions;
   ordering: TypeOrdering;
   "release-notes": TypeReleaseNotes;

@@ -37,6 +37,7 @@ import { AppearanceMenu } from "./user/appearance";
 import { MyBots, ViewBot } from "./user/bots";
 import { Feedback } from "./user/Feedback";
 import { LanguageSettings } from "./user/Language";
+import { MorseSettings } from "./user/morse/MorseSettings";
 import Native from "./user/Native";
 import Notifications from "./user/notifications/Notifications";
 import { EditProfile } from "./user/profile";
@@ -98,6 +99,8 @@ const Config: SettingsConfiguration<{ server: Server }> = {
         return <Native />;
       case "voice":
         return <VoiceSettings />;
+      case "morse":
+        return <MorseSettings />;
       case "notifications":
         return <Notifications isDesktop={!!window.native} />;
       default:
@@ -266,6 +269,11 @@ const Config: SettingsConfiguration<{ server: Server }> = {
               ) : (
                 <Trans>Voice</Trans>
               ),
+            },
+            {
+              id: "morse",
+              icon: <Symbol size={20}>graphic_eq</Symbol>,
+              title: <Trans>Morse</Trans>,
             },
             {
               id: "appearance",

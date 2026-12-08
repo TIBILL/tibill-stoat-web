@@ -4,11 +4,17 @@ import { cva } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
 import { MessageContextMenu, useMessage } from "@revolt/app";
+import {
+  isMorseChannel,
+  morsePlayer,
+  useMorseSettings,
+} from "@revolt/app/morse";
 import { useUser } from "@revolt/client";
 import { useModals } from "@revolt/modal";
 import { useState } from "@revolt/state";
 import { Ripple } from "@revolt/ui/components/design";
 import { iconSize } from "@revolt/ui/components/utils";
+import { Symbol } from "@revolt/ui/components/utils/Symbol";
 
 import MdDelete from "@material-design-icons/svg/outlined/delete.svg?component-solid";
 import MdEdit from "@material-design-icons/svg/outlined/edit.svg?component-solid";
@@ -21,6 +27,18 @@ export function MessageToolbar() {
   const state = useState();
   const { openModal } = useModals();
   const { message, reactPicker } = useMessage();
+  const morseSettings = useMorseSettings();
+
+  /**
+   * Play the message as morse, or close the player if it is open
+   */
+  function toggleMorse() {
+    if (morsePlayer.openId() === message!.id) {
+      morsePlayer.close();
+    } else {
+      morsePlayer.play(message!.id, message!.content!, morseSettings());
+    }
+  }
 
   let reactRef;
 
@@ -42,6 +60,14 @@ export function MessageToolbar() {
 
   return (
     <Base class="Toolbar">
+      <Show when={message?.content && isMorseChannel(message?.channel?.name)}>
+        <div class={tool()} onClick={toggleMorse}>
+          <Ripple />
+          <Symbol size={20}>
+            {morsePlayer.openId() === message?.id ? "close" : "graphic_eq"}
+          </Symbol>
+        </div>
+      </Show>
       <Show when={message?.channel?.havePermission("SendMessage")}>
         <div
           class={tool()}
